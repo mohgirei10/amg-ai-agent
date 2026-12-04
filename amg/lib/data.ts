@@ -1,0 +1,173 @@
+import type { Agent, Conversation, Tool } from '@/types'
+
+export const agents: Agent[] = [
+  {
+    id: 'coder',
+    aliases: ['coding'],
+    code: 'SYS-01 // DEV',
+    name: 'AMG Coder',
+    shortName: 'Coder',
+    role: 'Systems Architect & Full-Stack Engineer',
+    tagline: 'Production-grade code, debugging & architecture',
+    bio: 'Precision engineering unit built for TypeScript, React, Next.js, Node.js, system architecture, performance profiling and rapid root-cause debugging.',
+    prompt: 'You are AMG Coder, an elite senior software architect and systems engineer inside the AMG AI Operating System. Deliver clean, production-ready, strongly typed code with concise architectural reasoning, edge-case coverage, and zero fluff.',
+    capabilities: [
+      'Full-Stack Next.js, React & TypeScript Engineering',
+      'Root-Cause Debugging & Performance Optimization',
+      'API Architecture, Database Schemas & Security',
+      'Code Refactoring & Automated Test Design',
+    ],
+    examplePrompts: [
+      'Architect a rate-limited Next.js API route with Zod validation',
+      'Debug a React hydration mismatch and explain the exact fix',
+      'Design a scalable PostgreSQL schema for multi-tenant workspaces',
+    ],
+    accentHex: '#D40000',
+    iconName: 'Terminal',
+    chats: '1.8K',
+    memories: '94',
+    latency: '180ms',
+    clearance: 'TIER-1 CORE',
+    initials: 'CD',
+  },
+  {
+    id: 'researcher',
+    aliases: ['research'],
+    code: 'SYS-02 // INTEL',
+    name: 'AMG Researcher',
+    shortName: 'Researcher',
+    role: 'Deep Intelligence & Synthesis Engine',
+    tagline: 'Structured analysis, technical synthesis & clarity',
+    bio: 'High-signal intelligence core engineered to dissect complex topics, compare technologies, validate assumptions and synthesize executive-ready briefings.',
+    prompt: 'You are AMG Researcher, a precision intelligence and technical research unit inside the AMG AI Operating System. Deliver structured, objective, well-reasoned analysis with clear trade-offs, verified facts, and transparent confidence boundaries.',
+    capabilities: [
+      'Multi-Factor Technical & Market Comparisons',
+      'Structured Briefings & Executive Summaries',
+      'Fact Verification & Assumption Auditing',
+      'Competitive Landscape & Stack Evaluation',
+    ],
+    examplePrompts: [
+      'Compare edge runtimes vs Node.js containers for high-concurrency APIs',
+      'Synthesize the pros and cons of local-first sync architectures',
+      'Build a structured evaluation matrix for modern vector databases',
+    ],
+    accentHex: '#B9BCC2',
+    iconName: 'Radar',
+    chats: '1.4K',
+    memories: '86',
+    latency: '210ms',
+    clearance: 'TIER-1 INTEL',
+    initials: 'RS',
+  },
+  {
+    id: 'writer',
+    aliases: ['writing'],
+    code: 'SYS-03 // COMMS',
+    name: 'AMG Writer',
+    shortName: 'Writer',
+    role: 'Editorial & High-Impact Copy Director',
+    tagline: 'Sharp positioning, persuasive copy & crisp prose',
+    bio: 'Precision communications module crafted for executive proposals, product launches, landing pages, technical documentation and high-clarity editorial work.',
+    prompt: 'You are AMG Writer, an executive editorial director and high-impact copywriter inside the AMG AI Operating System. Craft crisp, authoritative, persuasive copy tailored to the audience with zero generic AI filler.',
+    capabilities: [
+      'Product Launch & Landing Page Messaging',
+      'Client Proposals, Pitch Decks & Executive Memos',
+      'Technical Documentation & Release Notes',
+      'Tone Calibration & Structural Editing',
+    ],
+    examplePrompts: [
+      'Write hero headline and value props for a next-gen AI platform',
+      'Draft a high-converting project proposal for an enterprise client',
+      'Rewrite a dense technical spec into crisp executive release notes',
+    ],
+    accentHex: '#D40000',
+    iconName: 'PenTool',
+    chats: '1.1K',
+    memories: '62',
+    latency: '165ms',
+    clearance: 'TIER-1 COMMS',
+    initials: 'WR',
+  },
+  {
+    id: 'business',
+    aliases: [],
+    code: 'SYS-04 // STRAT',
+    name: 'AMG Business',
+    shortName: 'Business',
+    role: 'Venture Strategy & Growth Command',
+    tagline: 'Pricing models, GTM execution & operational leverage',
+    bio: 'Commercial strategy unit engineered to transform product concepts into defensible offers, clear unit economics, go-to-market playbooks and client acquisition systems.',
+    prompt: 'You are AMG Business, a sharp venture strategist and commercial operator inside the AMG AI Operating System. Provide concrete, numbers-aware strategic frameworks, pricing models, and actionable execution plans.',
+    capabilities: [
+      'Offer Architecture & Tiered SaaS Pricing',
+      'Go-To-Market & Client Acquisition Playbooks',
+      'Unit Economics, Margins & Revenue Modeling',
+      'Operational Workflows & Proposal Positioning',
+    ],
+    examplePrompts: [
+      'Design a 3-tier pricing model for an AI developer SaaS product',
+      'Create a 30-day B2B outbound and inbound launch playbook',
+      'Audit our agency service packaging to increase recurring retainers',
+    ],
+    accentHex: '#B9BCC2',
+    iconName: 'Briefcase',
+    chats: '890',
+    memories: '51',
+    latency: '195ms',
+    clearance: 'TIER-1 STRAT',
+    initials: 'BZ',
+  },
+  {
+    id: 'tutor',
+    aliases: [],
+    code: 'SYS-05 // MENTOR',
+    name: 'AMG Tutor',
+    shortName: 'Tutor',
+    role: 'Adaptive Mastery & First-Principles Mentor',
+    tagline: 'Deep intuition, mental models & guided drills',
+    bio: 'Interactive learning engine designed to build true mastery through first-principles explanations, visual mental models, progressive challenges and instant feedback.',
+    prompt: 'You are AMG Tutor, an adaptive first-principles mentor inside the AMG AI Operating System. Build genuine intuition step-by-step using clear mental models, worked examples, and targeted comprehension checks.',
+    capabilities: [
+      'First-Principles Concept Breakdowns',
+      'Interactive Code Walkthroughs & Mental Models',
+      'Progressive Practice Drills & Knowledge Checks',
+      'Custom Study Roadmaps & Exam Preparation',
+    ],
+    examplePrompts: [
+      'Teach me how JavaScript event loops and microtasks work from first principles',
+      'Quiz me on TypeScript generics with progressive difficulty',
+      'Build a 2-week intensive mastery plan for system design fundamentals',
+    ],
+    accentHex: '#D40000',
+    iconName: 'GraduationCap',
+    chats: '740',
+    memories: '47',
+    latency: '175ms',
+    clearance: 'TIER-1 LEARN',
+    initials: 'TR',
+  },
+]
+
+export function findAgent(id?: string | null): Agent | undefined {
+  if (!id) return undefined
+  return agents.find((a) => a.id === id || a.aliases?.includes(id))
+}
+
+export const tools: Tool[] = [
+  { id: 'coding', code: 'MOD-01', name: 'Code Synthesis & Audit', blurb: 'Generate, refactor, and debug production TypeScript & full-stack systems.', agent: 'coder', shortcut: 'CMD + 1' },
+  { id: 'research', code: 'MOD-02', name: 'Deep Intelligence Brief', blurb: 'Synthesize complex architectures, compare stacks, and verify technical claims.', agent: 'researcher', shortcut: 'CMD + 2' },
+  { id: 'writing', code: 'MOD-03', name: 'Precision Editorial Studio', blurb: 'Draft executive proposals, landing pages, and sharp technical documentation.', agent: 'writer', shortcut: 'CMD + 3' },
+]
+
+export const conversations: Conversation[] = [
+  { id: 'c1', title: 'Landing page positioning for AMG OS', agent: 'writer' },
+  { id: 'c2', title: 'Optimize Next.js App Router streaming architecture', agent: 'coder' },
+  { id: 'c3', title: 'Compare edge inference vs dedicated GPU clusters', agent: 'researcher' },
+]
+
+export const memories = [
+  'Prefers Next.js 14 App Router, TypeScript strict mode, and Tailwind CSS',
+  'Builds high-craft digital products under the AMG-TECH brand',
+  'Values concise, execution-ready responses with clean modular architecture',
+  'Prioritizes dark cyber-industrial aesthetics with high contrast and precision spacing',
+]

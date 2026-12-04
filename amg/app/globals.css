@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { -webkit-tap-highlight-color: transparent; }
+html { min-height: 100%; background: #141515; scroll-behavior: smooth; }
+body {
+  @apply bg-transparent font-sans text-ink antialiased;
+  min-height: 100vh;
+  background-image: radial-gradient(ellipse at 50% -10%, rgba(212,0,0,.14) 0%, transparent 34%), radial-gradient(ellipse at 50% 0%, #202222 0%, #171818 45%, #141515 100%);
+}
+button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #D40000; outline-offset: 4px; }
+::selection { background: #D40000; color: #fff; }
+.glass {
+  background: rgba(35,37,37,.72);
+  border: 1px solid rgba(185,188,194,.14);
+  box-shadow: 0 18px 55px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.055);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.dark-glass {
+  background: linear-gradient(145deg,rgba(39,41,41,.98),rgba(12,13,13,.99));
+  border: 1px solid rgba(185,188,194,.2);
+  box-shadow: 0 24px 60px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.chrome-art {
+  background: radial-gradient(ellipse at 35% 25%,#fff 0%,#d8d8d6 18%,#777775 38%,#f8f8f7 54%,#8d8d8a 72%,#e5e5e2 100%);
+}
+.accent-glow { box-shadow: 0 0 0 1px rgba(212,0,0,.25), 0 0 32px rgba(212,0,0,.16); }
+.chat-scroll { scrollbar-width: thin; scrollbar-color: rgba(185,188,194,.28) transparent; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
